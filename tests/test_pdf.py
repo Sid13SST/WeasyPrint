@@ -920,6 +920,13 @@ def test_pdf_tags_table_headers():
      '<option value="b" selected>B</option>'
      '<option value="c" selected>C</option>'
      '</select>', ['/Ch', '/Opt', '[(b) (c)]']),
+    ('<select>'
+     '<optgroup label="G">'
+     '<option value="a">A</option>'
+     '<option value="b" selected>B</option>'
+     '</optgroup>'
+     '<option value="c">C</option>'
+     '</select>', ['/Ch', '/Opt [[(a) (A)] [(b) (B)] [(c) (C)]]', '/V (b)']),
     ('<form><input name=name>', ['/TU (name)']),
     ('<form><input name=name id=input>', ['/TU (name)']),
     ('<form><input name=name placeholder=placeholder>', ['/TU (placeholder)']),
